@@ -101,10 +101,8 @@ class XtracyCorePreload extends XoopsPreloadItem
      *
      * Fails closed when Xmf is unavailable: a permission that cannot be evaluated has not
      * been granted.
-     *
-     * @return bool
      */
-    private static function hasModulePermission()
+    private static function hasModulePermission(): bool
     {
         if (! class_exists(\Xmf\Module\Helper\Permission::class)) {
             return false;
@@ -252,9 +250,9 @@ class XtracyCorePreload extends XoopsPreloadItem
             // Debugger::Development is the 2.10+ spelling; older releases only have
             // DEVELOPMENT. Resolving it by name keeps this working across both without
             // pinning a Tracy version.
-            $mode = defined('Tracy\\Debugger::Development')
-                ? constant('Tracy\\Debugger::Development')
-                : constant('Tracy\\Debugger::DEVELOPMENT');
+            $mode = defined(\Tracy\Debugger::class . '::Development')
+                ? constant(\Tracy\Debugger::class . '::Development')
+                : constant(\Tracy\Debugger::class . '::DEVELOPMENT');
 
             // Settings BEFORE enable(), so enable() is the last thing that happens.
             //
